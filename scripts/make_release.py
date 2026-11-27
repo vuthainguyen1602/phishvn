@@ -73,6 +73,7 @@ INFRA_FILES = [
     ("data/processed/infra/wildcard_probe.csv", "data/wildcard_probe.csv"),
     ("data/processed/infra/live_resolve_cache.csv", "data/live_resolve_cache.csv"),
     ("data/interim/content_map.csv", "data/content_map.csv"),
+    ("data/interim/gambling_map.csv", "data/gambling_map.csv"),
     ("data/processed/infra/capture_lag.csv", "data/capture_lag.csv"),
     ("data/processed/infra/validation.csv", "data/validation.csv"),
     ("data/processed/infra/hosting_class.csv", "data/hosting_class.csv"),
