@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: f1d9b453981b20e4746f64bb795ab923b40429296e54ce66a1bdaaf93d231c8f -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 9ef0a0cc720227fbc85a821845092db4b06ec861a9feb7666e627f02dd958de5 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -904,6 +904,21 @@ registered stopping rule was met (2026-10-19). Its decision row is dated after t
 brand-owned amendment of 2026-10-02 the name does not enter the removed set; wherever the host
 enters an analysed cohort, it is a known mislabel that the sensitivity analysis does not remove.
 No outcome was read.
+
+**Fifteenth addendum (2026-11-27).** Not from the brand-registrant check: an age check of the P4b
+phishing arm (WHOIS creation date and CIRCL passive-DNS first sighting against detection time;
+no outcome of this study was read) showed AEON MALL's own Vietnamese sites among the `phish`
+rows, and the author confirmed them the same day (`[HOST]`, AEON MALL's official
+website on Wikidata; `[HOST]`, `[HOST]` and
+`[HOST]`, on the same Cloudflare name-server pair, registered 2014-2016,
+the `.com.vn` name to RCT Systems Japan). In this population: `[HOST]` and
+`[HOST]` from `urlscan_brands`, confirmatory, admitted 2026-10-06 and
+2026-10-11 (local), before the stopping rule was met (2026-10-19); `[HOST]`
+from `ct_brands`, 2026-10-08; `[HOST]` (2026-11-10) and
+`[HOST]` (2026-11-25), after it. The decision row is dated 2026-11-27,
+after the stopping rule, so by the brand-owned amendment of 2026-10-02 none of them enters the
+removed set; they are known mislabels that the sensitivity analysis does not remove, and the
+written results are not rerun. No outcome was read.
 
 ## Amendment — 2026-10-06, 19:05 Asia/Ho_Chi_Minh: a fifth feed behind `vn_phishing_live`, admitted on the `.vn` suffix alone, disclosed before its first tick
 
