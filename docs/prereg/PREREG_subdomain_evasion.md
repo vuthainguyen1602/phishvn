@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: e3196ccb01857799c769723beb6c06bd6794e8fd6aaec80c1648815597a4666a -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: f1d9b453981b20e4746f64bb795ab923b40429296e54ce66a1bdaaf93d231c8f -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -894,6 +894,16 @@ label `phish` to the separately reported `ct_brands` stratum on 2026-10-31 (loca
 registered stopping rule was met (2026-10-19); none is in the confirmatory population. Their
 decision rows are dated after that day, so by the brand-owned amendment of 2026-10-02 they do not
 enter the removed set; they are known mislabels in the `ct_brands` stratum. No outcome was read.
+
+**Fourteenth addendum (2026-11-27).** The brand-registrant check of 2026-11-26 (18:30 UTC) matched
+one more name to the brand's own registrant, and the author confirmed it on 2026-11-27.
+`[HOST]` (registrant Military Commercial Joint Stock Bank, MB; registered
+2026-11-25; behind Cloudflare; the bank's SME banking landing page) reached the confirmatory
+population from `urlscan_brands` with label `phish`, admitted 2026-11-27 (local), after the
+registered stopping rule was met (2026-10-19). Its decision row is dated after that day, so by the
+brand-owned amendment of 2026-10-02 the name does not enter the removed set; wherever the host
+enters an analysed cohort, it is a known mislabel that the sensitivity analysis does not remove.
+No outcome was read.
 
 ## Amendment — 2026-10-06, 19:05 Asia/Ho_Chi_Minh: a fifth feed behind `vn_phishing_live`, admitted on the `.vn` suffix alone, disclosed before its first tick
 
