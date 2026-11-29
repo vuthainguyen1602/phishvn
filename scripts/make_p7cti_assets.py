@@ -403,7 +403,8 @@ def tab_feed_overlap(df: pd.DataFrame):
     body = "\n".join(
         f"\\texttt{{{_esc(s)}}} & {nr:,} & {pr:.2f}\\% & {nh:,} & {ph_:.2f}\\% & "
         f"{nu:,} & {pu:.1f}\\% \\\\" for (s, nr, pr, nh, ph_, nu, pu) in rows)
-    tex = f"""\\begin{{table}}[t]
+    # table*: cas-dc is two-column, and this table squeezed into one column is unreadable (2026-11-29, JISA).
+    tex = f"""\\begin{{table*}}[t]
 \\centering
 \\caption{{The three phishing feeds by rows, distinct hosts and hosts unique to each feed.
 Host shares are of the {len(union):,}-host union and exceed $100\\%$ by the overlap.}}
@@ -419,7 +420,7 @@ Phishing feed & $n$ & \\% of rows & $n$ & \\% of union & $n$ & \\% of feed \\\\
 {body}
 \\bottomrule
 \\end{{tabular}}
-\\end{{table}}"""
+\\end{{table*}}"""
     write_generated(os.path.join(SEC, "tab_feed_overlap.tex"), tex)
 
 
@@ -491,7 +492,7 @@ def common_window_sensitivity(df: pd.DataFrame):
          f"{int(c.tinnhiemmang_hosts):,} & {int(c.overlap_hosts):,} & "
          f"{100*c.jaccard:.2f}\\% & {100*c.share_of_smaller:.2f}\\% " + r"\\"),
     ])
-    tex = f"""\\begin{{table}}[t]
+    tex = f"""\\begin{{table*}}[t]
 \\centering
 \\caption{{Feed-overlap sensitivity on the two archives with per-indicator dates. Every count
 is of distinct \\texttt{{www.}}-collapsed hosts. The common window is
@@ -507,7 +508,7 @@ Condition & CLD hosts & TNM hosts & shared & Jaccard & \\% smaller \\\\
 {body}
 \\bottomrule
 \\end{{tabular}}
-\\end{{table}}"""
+\\end{{table*}}"""
     write_generated(os.path.join(SEC, "tab_common_window.tex"), tex)
     gen = (
         f"Restricting both dated archives to their common {start.date()}--{end.date()} calendar "
@@ -1064,7 +1065,7 @@ def tab_feed_composition(df: pd.DataFrame):
          "pct_phish": round(float(pph), 4), "bronze": b, "silver": si, "gold": g}
         for (s, n, nh, pct, pph, b, si, g) in rows]
     STATS["tier_totals"] = {"bronze": tb, "silver": ts, "gold": tg}
-    tex = f"""\\begin{{table}}[t]
+    tex = f"""\\begin{{table*}}[t]
 \\centering
 \\caption{{Per-source composition of the fused corpus: indicators, \\texttt{{www.}}-collapsed
 hosts, corpus share, phishing fraction and confidence-tier mix. The Hosts column is not additive
@@ -1080,7 +1081,7 @@ Source feed & Indicators & Hosts & \\% corpus & \\% phish & Bronze & Silver & Go
 \\textbf{{All}} & {tot:,} & {int(df.host.nunique()):,} & 100\\% & {pph_all:.0f}\\% & {tb:,} & {ts:,} & {tg:,} \\\\
 \\bottomrule
 \\end{{tabular}}
-\\end{{table}}"""
+\\end{{table*}}"""
     write_generated(os.path.join(SEC, "tab_feed_composition.tex"), tex)
 
 
