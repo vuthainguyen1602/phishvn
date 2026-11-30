@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 9ef0a0cc720227fbc85a821845092db4b06ec861a9feb7666e627f02dd958de5 -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 7550ea40abb2996375010a2ed3c6591ea06dfa06f1d69326b5d56f4f93511368 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -1380,3 +1380,28 @@ in the manuscript. Inputs: the frozen run inputs plus `vn_phishing_live/detectio
 and `chongluadao_live/detections.csv` 4733988a… (pulled the same evening, for the displacement
 count). Output: `revisit_descriptive.json` 9ee28809… (committed; no hostname). The bound file and
 the registered outputs are unchanged.
+
+## Note — 2026-11-30, 14:10 Asia/Ho_Chi_Minh: a `feed_kind` column on `vn_phishing_live/detections.csv`, recorded and not used (not an amendment)
+
+URLhaus is a malware-distribution feed (Amendment 4 already says so). On 2026-11-30 the ledger held
+11 hosts listed by URLhaus alone, among 1,698; no host was listed by URLhaus and a phishing feed
+together. From the deploy below, the collector writes a last column, `feed_kind`, to
+`detections.csv`: `malware` for `urlhaus`, `phishing` for `openphish`, `phishdb`, `phishdb_links`,
+`chongluadao` and `phishtank`, both joined with `|` when feeds of both kinds list a host, and
+`unknown` for a source not in the map (`FEED_KIND` in `scripts/fetch_phishing_feeds.py`).
+It is a function of the `sources` cell and nothing else. Rows written before the column existed are
+filled from their own `sources` cell in one rewrite of the file; no other cell changes and no row
+is added, dropped or reordered, so dropping the last column gives back the old bytes up to the
+row-terminator. A copy of the ledger as it stood before the rewrite is kept beside it
+(`detections.csv.pre_feed_kind`).
+
+It does not filter. The seen list, `host_infra.csv`, the language ledger and admission to every
+cohort are unchanged, so the admission rule of every cohort is the one registered; URLhaus hosts
+already admitted stay admitted. Any analysis that reads the column is post hoc and will be
+reported as such.
+
+**Timing, added 2026-11-30 14:10.** Commit 4e23570a; deployed 14:05:41. The 14:00 tick, started
+on the code it had loaded, was still fetching the feeds and had not opened the ledger. The rewrite
+was run by hand at 14:06, after the copy `detections.csv.pre_feed_kind` (sha256 d889b97d…) was
+taken: 2,509 rows, 2,494 `phishing` and 15 `malware`; each new line is the old line plus a comma
+and the kind. The 14:00 tick then ended with 0 new names and wrote no row. No admission changed.

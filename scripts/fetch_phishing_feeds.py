@@ -165,6 +165,21 @@ SOURCES = {"openphish": src_openphish, "urlhaus": src_urlhaus,
            "phishdb": src_phishdb, "chongluadao": src_chongluadao,
            "phishtank": src_phishtank}
 
+# What kind of abuse each feed lists. URLhaus is a malware-distribution feed: a host it lists is
+# (usually a compromised site) serving a payload, not a page imitating a brand. `phishdb_links` is
+# the name an earlier version of the collector gave the Phishing.Database links list; it still
+# appears in the `sources` column of old ledger rows. Added 2026-11-30.
+FEED_KIND = {"openphish": "phishing", "phishdb": "phishing", "phishdb_links": "phishing",
+             "chongluadao": "phishing", "phishtank": "phishing", "urlhaus": "malware"}
+
+
+def feed_kind(sources: str) -> str:
+    """Kind of the feeds behind one ledger row, from its `sources` cell ("a|b"): `phishing`,
+    `malware`, or both joined with "|" (sorted) when feeds of both kinds listed the host. A source
+    missing from FEED_KIND gives `unknown`, so a new feed cannot be counted silently as phishing."""
+    kinds = {FEED_KIND.get(s, "unknown") for s in str(sources or "").split("|") if s}
+    return "|".join(sorted(kinds)) or "unknown"
+
 
 def main():
     ap = argparse.ArgumentParser()
