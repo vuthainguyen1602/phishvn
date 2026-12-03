@@ -37,7 +37,7 @@ not part of this release.
   be extracted from other corpora's raw URLs (CompPhish among them); `is_https` is excluded from modelling.
 - **Open tier (CC BY 4.0):** URL features, labels, splits, docs. **Gated tier (on request):** the
   captured phishing HTML/screenshots (live malicious captures — research use only).
-- Attribution: NCSC "Tin Nhiem Mang"; the Tranco list (Le Pochat et al., NDSS 2019).
+- Attribution: NCSC "Tin Nhiem Mang"; the Tranco list (Le Pochat et al., NDSS 2019); the ChongLuaDao community blacklist (chongluadao.vn) and the snapshot mirror it was imported from (github.com/elliotwutingfeng/ChongLuaDao-Phishing-Blocklist); the OpenPhish community feed, whose own terms govern its 296 bronze rows. The CC BY 4.0 grant covers this compilation, its features, labels, splits and audit files; it adds no rights over the upstream lists beyond what their sources allow.
 
 ## Notes
 - Benign has three source-tagged strata: curated registry (easy) < `.vn` Tranco slice

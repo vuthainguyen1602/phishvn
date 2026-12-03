@@ -81,7 +81,7 @@
   Disagreement decomposition (58 rows): 22 phishing-vs-scam subtype, 28 evidence threshold vs
   `unsure`, 8 contested across the abuse–legitimate line. 130/200 rows resolvable by both.
   **Arbitration** (`docs/verify/adjudication.xlsx`, source labels withheld from the arbiter):
-  58/58 resolved — 24 toward annotator A, 31 toward B, 3 toward neither; one instrument
+  58/58 resolved — 23 toward annotator A, 32 toward B, 3 toward neither; one instrument
   amendment (urlscan lookup-link correction) recorded in the codebook's Amendments section.
   Final labels resolve 149/200 rows (51 `unsure`).
   **Label noise vs source labels**: positive arm 12/99 resolvable rows judged `legitimate`
@@ -93,7 +93,7 @@
 - **Open tier (CC BY 4.0):** URL table, 21-feature lexical URL table, labels, splits, documentation.
 - **Gated tier (on request):** captured phishing HTML pages and screenshots (live malicious/
   brand-cloning captures; research-use only, not for redistribution).
-- **License:** CC BY 4.0 (data); MIT (code). **Attribution:** NCSC "Tin Nhiem Mang"; the Tranco list.
+- **License:** CC BY 4.0 (data); MIT (code). **Attribution:** NCSC "Tin Nhiem Mang"; the Tranco list; the ChongLuaDao community blacklist (chongluadao.vn) and the snapshot mirror it was imported from (github.com/elliotwutingfeng/ChongLuaDao-Phishing-Blocklist); the OpenPhish community feed, whose own terms govern its 296 bronze rows. The CC BY 4.0 grant covers this compilation, its features, labels, splits and audit files; it adds no rights over the upstream lists beyond what their sources allow.
 
 ## 6. Maintenance
 - **Versioning:** semantic version + date (this is **v3.1.1**, DOI `10.17632/b97hxbxtpd.5`).

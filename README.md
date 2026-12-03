@@ -19,7 +19,8 @@ temporal split.
 - `scripts/` — URL data collection, normalisation, lexical URL features, baselines, audit, release tools.
 - `docs/` — datasheet, column schema, data-source notes.
 - `docs/verify/` — the completed human label audit: time-stamped pre-specified codebook (with its amendment
-  log), both annotators' independent sheets, the machine pass, and the arbitration record.
+  log), both annotators' independent sheets, the machine pass, the arbitration record (CSV and the
+  frozen workbook), and `key.csv` (blinded id -> source label and tier).
 - `tests/`, `configs/`, `Makefile` — reproducibility.
 
 ## Label audit (completed 2026-08-15)
@@ -30,8 +31,10 @@ any blocklist and treats plausibility as non-evidence. Independent-round agreeme
 released binary label makes. After documented arbitration of the 58 disagreements, 149/200 rows
 resolve; against the source labels the positive arm shows **12.1% label noise** (95% CI
 7.1–20.0%, concentrated in the explicitly-tagged bronze stratum) and the benign arm 4.0%.
-Every number is recomputable from `docs/verify/` via `make_verification_sample.py score`; the
-full record is in `docs/datasheet.md`.
+Every number is recomputable from `docs/verify/`: `make_verification_sample.py score` gives the
+independent-round agreement, and the post-arbitration figures (149/200 resolved, 12/99 and 2/50)
+follow from overlaying `adjudicated.csv` on the agreed rows and joining `key.csv`. The full record
+is in `docs/datasheet.md`.
 
 ## Quickstart
 ```bash
