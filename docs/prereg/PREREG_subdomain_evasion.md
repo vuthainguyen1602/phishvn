@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 7550ea40abb2996375010a2ed3c6591ea06dfa06f1d69326b5d56f4f93511368 -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: cf8216f2a5eb3ca754ee653a7b96541936133d16b09d742fb6ce2630fa244cbd -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -919,6 +919,19 @@ from `ct_brands`, 2026-10-08; `[HOST]` (2026-11-10) and
 after the stopping rule, so by the brand-owned amendment of 2026-10-02 none of them enters the
 removed set; they are known mislabels that the sensitivity analysis does not remove, and the
 written results are not rerun. No outcome was read.
+
+**Sixteenth addendum (2026-12-14).** The brand-registrant check of 2026-12-14 (00:30 and 06:30 UTC)
+matched two more names to the brand's own registrant, and the author confirmed them on 2026-12-14:
+`[HOST]` (domain `[HOST]`, registrant Vietnam Posts and Telecommunications Group,
+VNPT; registered 2025-01-03 at Mat Bao; name servers `ns1`/`[HOST]`, not those of
+`[HOST]`; hosted on VNPT's AS135905; a CMS login titled "HPlus CMS") and
+`[HOST]` (domain `[HOST]`, registrant VNPT VinaPhone Corporation,
+Tổng Công ty Dịch vụ Viễn thông; registered 2026-09-04 at GMO-Z RUNSYSTEM; the registrar check
+reports an NS match; behind Cloudflare; a login page). Both reached the confirmatory population from
+`urlscan_brands` with label `phish`, admitted 2026-12-14 (local), after the registered stopping rule
+was met (2026-10-19). Their decision row is dated after that day, so by the brand-owned amendment of
+2026-10-02 neither name enters the removed set; wherever the hosts enter an analysed cohort, they
+are known mislabels that the sensitivity analysis does not remove. No outcome was read.
 
 ## Amendment — 2026-10-06, 19:05 Asia/Ho_Chi_Minh: a fifth feed behind `vn_phishing_live`, admitted on the `.vn` suffix alone, disclosed before its first tick
 
