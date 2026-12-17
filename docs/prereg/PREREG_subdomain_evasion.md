@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: cf8216f2a5eb3ca754ee653a7b96541936133d16b09d742fb6ce2630fa244cbd -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 4f98edbc7e77bd5e1953eaa4aa49497f5b87e119e08bc58c50912beabed824db -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -932,6 +932,17 @@ reports an NS match; behind Cloudflare; a login page). Both reached the confirma
 was met (2026-10-19). Their decision row is dated after that day, so by the brand-owned amendment of
 2026-10-02 neither name enters the removed set; wherever the hosts enter an analysed cohort, they
 are known mislabels that the sensitivity analysis does not remove. No outcome was read.
+
+**Seventeenth addendum (2026-12-17).** The brand-registrant check of 2026-12-17 (12:30 UTC)
+matched one more name to the brand's own registrant, and the author confirmed it on 2026-12-17:
+`[HOST]` (registrant VietinBank Leasing, Công ty Cho thuê tài chính TNHH MTV Ngân
+hàng TMCP Công thương Việt Nam; registered 2022-05-12 at iNET; the registrar check reports an NS
+match, with name servers on `[HOST]`; hosted on Hostinger, AS47583; a page titled
+"Cho thuê tài chính | VietinBank Leasing"). It reached the confirmatory population from `urlscan_brands`
+with label `phish`, admitted 2026-12-17 (local), after the registered stopping rule was met
+(2026-10-19). Its decision row is dated after that day, so by the brand-owned amendment of
+2026-10-02 the name does not enter the removed set; wherever the host enters an analysed cohort, it
+is a known mislabel that the sensitivity analysis does not remove. No outcome was read.
 
 ## Amendment — 2026-10-06, 19:05 Asia/Ho_Chi_Minh: a fifth feed behind `vn_phishing_live`, admitted on the `.vn` suffix alone, disclosed before its first tick
 
