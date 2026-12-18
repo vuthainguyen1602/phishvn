@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 4f98edbc7e77bd5e1953eaa4aa49497f5b87e119e08bc58c50912beabed824db -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: e0f7bccaeed262b90c65979a9c43f73e59c85eaf434b8a0ffc3660813a6edc06 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -1429,3 +1429,30 @@ on the code it had loaded, was still fetching the feeds and had not opened the l
 was run by hand at 14:06, after the copy `detections.csv.pre_feed_kind` (sha256 d889b97d…) was
 taken: 2,509 rows, 2,494 `phishing` and 15 `malware`; each new line is the old line plus a comma
 and the kind. The 14:00 tick then ended with 0 new names and wrote no row. No admission changed.
+
+
+## Note — 2026-12-18, 20:45 Asia/Ho_Chi_Minh: a `vn_target` column in `live_labels`, recorded and not used (not an amendment)
+
+On 2026-12-18 the author reviewed every `vn_phishing_live` host (1,758) for whether it targets
+Vietnamese users. Pages in Vietnamese or another language were read by hand, with the urlscan
+history of each host; hosts with no capture were sorted by their name. The result is a side file,
+`data/raw/vn_phishing_live/vn_target_review.csv` (sha256 4cd565f4…), with `vn_target` = `yes` 16
+(content seen, each host also in the manual ledger), `likely` 333 (name only: Garena, Facebook and
+bank look-alikes), `no` 837 (465 Indonesian Shopee pages, foreign brands, global Meta page-review
+lures, Vietnamese sites hacked to serve foreign kits, benign), `unknown` 572.
+`scripts/rebuild_live_labels.py` (policy `live-source-tiers-2026-12-18`) copies it onto
+each observation as `vn_target`, `vn_target_category` and `vn_target_basis`; hosts the review never
+saw are `unreviewed`, benign rows `not_applicable`.
+
+It does not filter and changes no label. `detections.csv`, the seen list, `host_infra.csv`, the
+language ledger, every label, tier and binary flag and admission to every cohort are unchanged, so
+the registered rules stand. Any analysis that reads the column is post hoc and will be reported as
+such.
+
+**Addition, 2026-12-18 20:50.** The same evening the review file was extended to the
+`chongluadao_live` hosts (5,870, read from their captured text where any was left, otherwise by
+name; MoMo/ZaloPay names, mostly 'chẵn lẻ' betting, are left `unknown`) and to the
+`vn_phishing_live` rows that were quarantined from the ledger but are still in `host_infra.csv`
+(172). The file now has 7,776 hosts (sha256 3bccf5ec…) and covers every phishing-labelled host in
+`live_labels`: `yes` 19, `likely` 2,979, `no` 1,324, `unknown` 3,394. It is still only a column; no
+label, row or cohort changed.
