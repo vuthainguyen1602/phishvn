@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 30a0d0cdcae774ebdc81a5196118735ba9803e9aa32815c2a121467de39f63a3 -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: ae8ccaf07c0d68cab98d2c69a51579c8664719c5e45d146b2dc5d9d7a26ebd1c -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -1457,6 +1457,6 @@ name; MoMo/ZaloPay names, mostly 'chẵn lẻ' betting, are left `unknown`) and 
 290), split lenders, card exchanges and account shops (`vn_grey_service_not_phishing`, `unknown`)
 from pages that imitate a brand or ask for credentials (`likely`), copied the stronger reading
 across `www.`/bare twins, and ran a second name pass over the dead ChongLuaDao hosts. The file has
-7,776 hosts (sha256 fbc73069…) and covers every phishing-labelled host in `live_labels`: `yes` 22
+7,776 hosts (sha256 91d742a6…) and covers every phishing-labelled host in `live_labels`: `yes` 22
 (19 ledger hosts and 3 `www.` twins), `likely` 3,469, `no` 1,301, `unknown` 2,924. It is still only a column; no
 label, row or cohort changed.
