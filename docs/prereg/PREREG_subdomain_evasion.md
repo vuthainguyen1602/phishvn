@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: e0f7bccaeed262b90c65979a9c43f73e59c85eaf434b8a0ffc3660813a6edc06 -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 30a0d0cdcae774ebdc81a5196118735ba9803e9aa32815c2a121467de39f63a3 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -1453,6 +1453,10 @@ such.
 `chongluadao_live` hosts (5,870, read from their captured text where any was left, otherwise by
 name; MoMo/ZaloPay names, mostly 'chẵn lẻ' betting, are left `unknown`) and to the
 `vn_phishing_live` rows that were quarantined from the ledger but are still in `host_infra.csv`
-(172). The file now has 7,776 hosts (sha256 3bccf5ec…) and covers every phishing-labelled host in
-`live_labels`: `yes` 19, `likely` 2,979, `no` 1,324, `unknown` 3,394. It is still only a column; no
+(172). A second check that night read by hand every page the content rule had sorted (about
+290), split lenders, card exchanges and account shops (`vn_grey_service_not_phishing`, `unknown`)
+from pages that imitate a brand or ask for credentials (`likely`), copied the stronger reading
+across `www.`/bare twins, and ran a second name pass over the dead ChongLuaDao hosts. The file has
+7,776 hosts (sha256 fbc73069…) and covers every phishing-labelled host in `live_labels`: `yes` 22
+(19 ledger hosts and 3 `www.` twins), `likely` 3,469, `no` 1,301, `unknown` 2,924. It is still only a column; no
 label, row or cohort changed.
