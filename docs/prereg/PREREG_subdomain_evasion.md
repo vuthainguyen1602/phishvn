@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: ae8ccaf07c0d68cab98d2c69a51579c8664719c5e45d146b2dc5d9d7a26ebd1c -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 1bec4eaca81b7395020192c85ba5e9e362340659930b1ae008d53c194c3ab580 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -1460,3 +1460,19 @@ across `www.`/bare twins, and ran a second name pass over the dead ChongLuaDao h
 7,776 hosts (sha256 91d742a6…) and covers every phishing-labelled host in `live_labels`: `yes` 22
 (19 ledger hosts and 3 `www.` twins), `likely` 3,469, `no` 1,301, `unknown` 2,924. It is still only a column; no
 label, row or cohort changed.
+
+## Note — 2026-12-19, 11:45 Asia/Ho_Chi_Minh: a `brand_intent` column in `live_labels`, recorded and not used (not an amendment)
+
+On 2026-12-19 the review file behind `vn_target` gained a second reading, `brand_intent`, copied into
+`live_labels` beside it: whether the page claims a named brand on a domain that brand does not own,
+the test a reference-based detector applies, without asking whether the page takes credentials or
+money. It is set per review category (`yes_content` where page content was read by hand,
+`name_only` where only the hostname carries a brand token) and is documented in
+`data/docs/live_label_policy.md`. The same day the 45 hosts read as `vn_impersonation_content` were
+re-read: 32 are agent or SEO sites that borrow a brand (a courier network on one server sharing
+phone and business-registration numbers, carrier and insurance sales agents, a repair shop) and
+moved to `unknown`; two gambling hosts moved to `no`; five more hosts entered the manual ledger
+(`yes`). Over the 7,757 phishing-labelled hosts: `brand_intent` `yes_content` 542 (28 of them
+`vn_target` `yes`, 11 `likely`, 38 `unknown`, 465 `no`), `no_content` 177, `name_only` 3,861,
+`unclear` 284, `unknown` 2,853, `unreviewed` 1; `vn_target` is now `yes` 28, `likely` 3,429, `no`
+1,304, `unknown` 2,956. Nothing in this study reads either column; no label, row or cohort changed.
