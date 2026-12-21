@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 1bec4eaca81b7395020192c85ba5e9e362340659930b1ae008d53c194c3ab580 -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: f6d21e4609cf965db77e85b4a8d3cf9309b661fa82e21093e86bb30632f2ec62 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -943,6 +943,9 @@ with label `phish`, admitted 2026-12-17 (local), after the registered stopping r
 (2026-10-19). Its decision row is dated after that day, so by the brand-owned amendment of
 2026-10-02 the name does not enter the removed set; wherever the host enters an analysed cohort, it
 is a known mislabel that the sensitivity analysis does not remove. No outcome was read.
+
+**Eighteenth addendum (2026-12-21).** The brand-registrant check of 2026-12-21 (00:30 UTC)
+matched two more names to the brand's own registrant, and the author confirmed both on 2026-12-21: `[HOST]` (registrant VNPAY, Công ty Cổ phần Giải pháp Thanh toán Việt Nam; registered 2017-05-26) and `[HOST]` (registrant Tổng Công ty Viễn thông Mobifone; registered 2000-08-20), both at P.A Vietnam, where the registrar check reports an NS match (name servers on `[HOST]`); both resolve to 112.213.89.38 (SuperData, AS45544) and serve no page of their own. `[HOST]` reached the confirmatory population from `urlscan_brands` with label `phish`, admitted 2026-12-21 (local), after the registered stopping rule was met (2026-10-19); `[HOST]` has no cohort row. The decision row is dated after that day, so by the brand-owned amendment of 2026-10-02 neither name enters the removed set; wherever `[HOST]` enters an analysed cohort, it is a known mislabel that the sensitivity analysis does not remove. No outcome was read.
 
 ## Amendment — 2026-10-06, 19:05 Asia/Ho_Chi_Minh: a fifth feed behind `vn_phishing_live`, admitted on the `.vn` suffix alone, disclosed before its first tick
 
