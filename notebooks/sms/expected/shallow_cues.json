@@ -299,18 +299,42 @@
         "recall": 0.8112
       }
     },
+    "prefix_any_msgs": {
+      "0": 1042,
+      "1": 4
+    },
+    "round_bracket_floor": {
+      "all_shallow_format_gbm": {
+        "f1": 0.9014,
+        "model": "HistGradientBoosting",
+        "n_test": 566,
+        "n_train": 2425,
+        "precision": 0.9078,
+        "recall": 0.8951
+      },
+      "strict_format_gbm": {
+        "f1": 0.8746,
+        "model": "HistGradientBoosting",
+        "n_test": 566,
+        "n_train": 2425,
+        "precision": 0.8971,
+        "recall": 0.8531
+      }
+    },
     "sender_tag_pct": {
       "0": 1.4,
       "1": 27.3
     },
     "tb_usage": {
       "0": {
-        "bare_tb_msgs": 429,
-        "prefix_msgs": 432
+        "prefix_msgs": 432,
+        "round_prefix_msgs": 245,
+        "subscriber_msgs": 111
       },
       "1": {
-        "bare_tb_msgs": 2,
-        "prefix_msgs": 1
+        "prefix_msgs": 1,
+        "round_prefix_msgs": 0,
+        "subscriber_msgs": 0
       }
     },
     "tfidf": {
