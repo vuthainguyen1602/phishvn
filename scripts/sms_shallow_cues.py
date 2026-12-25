@@ -46,6 +46,11 @@ TOKRX = re.compile(r"\[[A-Z_]+\]")
 # TOKRX misses (2026-10-08, after review: the "tokens stripped" probe still saw those).
 BRACKET = re.compile(r"\[[^\]\n]{1,40}\]")
 LEAD_TAG = re.compile(r"^\s*\[[^\]\n]{1,40}\]")
+# The same prefixes and tags also come in round brackets, (TB) and (QC), which none of the patterns
+# above sees (2026-12-22). Used for the counts and the sensitivity check only.
+LEAD_TAG_ROUND = re.compile(r"^\s*[\[(][^\])\n]{1,40}[\])]")
+PREFIX_ANY = re.compile(r"^\s*[\[(<{]?\s*(TB|QC)\b", re.I)
+TB_WORD = re.compile(r"(?<!\w)tb(?!\w)", re.I)
 DUP_THRESHOLDS = (0.95, 0.90, 0.80)
 FAMILY_SIM = 0.80
 
@@ -174,6 +179,26 @@ def format_feats(r) -> list:
             sum(c.isdigit() for c in t) / 10.0, t.count("\n") / 1.0]
 
 
+def tb_other_use(t: str) -> bool:
+    """True when TB stands for thuê bao (subscriber) somewhere in the message. Left out: the notice
+    prefix (inside brackets as in [TB], [VNM-TB] and [Viettel TB], before a colon, or opening the
+    message), a host name (tb.vnptmoney.vn) and the keyword to text back ("soạn tin TB gửi")."""
+    for m in TB_WORD.finditer(t):
+        before, after = t[:m.start()].rstrip(), t[m.end():]
+        if (not before or before[-1] in "[(-" or after.lstrip()[:1] in (":", "]", ")")
+                or re.match(r"\.\w|\s+g(ửi|ui)\b", after, re.I)):
+            continue
+        return True
+    return False
+
+
+def format_feats_round(r) -> list:
+    """format_feats with a leading tag in round brackets counted as well."""
+    f = format_feats(r)
+    f[2] = float(bool(LEAD_TAG_ROUND.match(r["text"])))
+    return f
+
+
 def gbm_predict(train, test, featf):
     import numpy as np
     from sklearn.ensemble import HistGradientBoostingClassifier
@@ -285,11 +310,13 @@ def main() -> int:
         sender_tag = {l: round(100 * sum(1 for r in v if LEAD_TAG.match(r["text"])
                                          and not TOKRX.match(r["text"].lstrip()))
                                / max(len(v), 1), 1) for l, v in lead.items()}
-        # "tb" in the log-odds table: the [TB] prefix, or "TB" = thuê bao (subscriber)?
-        tb_rx = re.compile(r"(?<![\w\[])tb(?![\w\]])", re.I)
+        # "tb" in the log-odds table: the TB notice prefix, or "TB" = thuê bao (subscriber)?
         tb = {l: {"prefix_msgs": sum(1 for r in v if "[TB]" in r["text"]),
-                  "bare_tb_msgs": sum(1 for r in v if tb_rx.search(r["text"]))}
+                  "round_prefix_msgs": sum(1 for r in v if "(TB)" in r["text"]),
+                  "subscriber_msgs": sum(1 for r in v if tb_other_use(r["text"]))}
               for l, v in lead.items()}
+        prefix_any = {l: sum(1 for r in v if PREFIX_ANY.match(r["text"])) for l, v in lead.items()}
+        f_round = lambda r: [float(f"({x})" in r["text"]) for x in ("TB", "QC")]
         carrier_rx = re.compile(r"viettel|vinaphone|mobifone|vietnamobile|itelecom|myvt", re.I)
         carrier = {l: round(100 * sum(1 for r in v if carrier_rx.search(r["text"]))
                             / max(len(v), 1), 1) for l, v in lead.items()}
@@ -303,7 +330,12 @@ def main() -> int:
                     # diacritic presence, length and the six format features
                     "strict_format_gbm": fit_f1_gbm(tr_t, te_t,
                                                     lambda r: f_acc(r) + f_len(r) + format_feats(r))},
-                "sender_tag_pct": sender_tag, "tb_usage": tb, "carrier_mention_pct": carrier,
+                "round_bracket_floor": {
+                    "strict_format_gbm": fit_f1_gbm(
+                        tr_t, te_t, lambda r: f_acc(r) + f_len(r) + format_feats_round(r)),
+                    "all_shallow_format_gbm": fit_f1_gbm(
+                        tr_t, te_t, lambda r: f_all(r) + f_round(r) + format_feats_round(r))},
+                "sender_tag_pct": sender_tag, "tb_usage": tb, "prefix_any_msgs": prefix_any, "carrier_mention_pct": carrier,
                 "near_duplicate_leak": duplicate_leak(tr_t, te_t),
                 "families": {l: families([r["text"] for r in with_text if r["label"] == l])
                              for l in labs},

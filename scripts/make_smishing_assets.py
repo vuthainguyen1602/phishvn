@@ -33,6 +33,7 @@ ROB = os.path.join(ROOT, "data", "processed", "sms", "split_robustness.json")
 FUSION_PSL = os.path.join(ROOT, "data", "processed", "sms", "fusion_results_psl.json")
 BATCH = os.path.join(ROOT, "data", "processed", "sms", "batch_audit.json")
 EXTRA = os.path.join(ROOT, "data", "processed", "sms", "extra_diagnostics.json")
+SURF = os.path.join(ROOT, "data", "processed", "sms", "surface_auc.json")
 TEMPORAL = os.path.join(ROOT, "data", "processed", "sms", "temporal_audit.json")
 FIG = os.path.join(ROOT, "papers", "future_smishing", "figures")
 SEC = os.path.join(ROOT, "papers", "future_smishing", "sections")
@@ -367,6 +368,7 @@ def emit_results():
     write_generated(os.path.join(SEC, "gen_sms_fusion.tex"), mac)
     write_generated(os.path.join(SEC, "gen_sms_predecision.tex"), predecision_macros())
     write_generated(os.path.join(SEC, "gen_sms_audit.tex"), audit_macros())
+    tab_surface(os.path.join(SEC, "tab_sms_surface.tex"))
     tab_batches(os.path.join(SEC, "tab_sms_batches.tex"))
     def _ci(k):
         c = boot.get(k, {}).get("ci95")
@@ -521,7 +523,34 @@ def audit_macros() -> str:
                   + "\\newcommand{\\SmsCarrierHam}{%.1f}\n" % L["carrier_mention_pct"]["0"]
                   + "\\newcommand{\\SmsCarrierPos}{%.1f}\n" % L["carrier_mention_pct"]["1"]
                   + "\\newcommand{\\SmsTbPrefixMsgs}{%d}\n" % L["tb_usage"]["0"]["prefix_msgs"]
-                  + "\\newcommand{\\SmsTbBareMsgs}{%d}\n" % L["tb_usage"]["0"]["bare_tb_msgs"])
+                  + "\\newcommand{\\SmsTbRoundMsgs}{%d}\n" % L["tb_usage"]["0"]["round_prefix_msgs"]
+                  + "\\newcommand{\\SmsTbSubscriberMsgs}{%d}\n" % L["tb_usage"]["0"]["subscriber_msgs"]
+                  + "\\newcommand{\\SmsPrefixAnyMsgs}{%s}\n" % _n(sum(L["prefix_any_msgs"].values()))
+                  + "\\newcommand{\\SmsPrefixAnyHam}{%s}\n" % _n(L["prefix_any_msgs"]["0"])
+                  + "\\newcommand{\\SmsRoundStrictGbm}{%.3f}\n" % L["round_bracket_floor"]["strict_format_gbm"]["f1"]
+                  + "\\newcommand{\\SmsRoundFormatGbm}{%.3f}\n" % L["round_bracket_floor"]["all_shallow_format_gbm"]["f1"])
+    if os.path.exists(SURF):
+        s = json.load(open(SURF, encoding="utf-8"))
+        v, u = s["vietnamese"], s["uci"]
+        for c_, d in (("", v), ("Uci", u)):
+            for k, n_ in (("format_floor", "Format"), ("strict_floor", "Strict"), ("tfidf_word", "Tfidf")):
+                if k in d:
+                    for f_, t_ in (("f1", "F"), ("roc_auc", "Auc"), ("recall_at_2pct_fpr", "RecTwo")):
+                        m += "\\newcommand{\\SmsSurf%s%s%s}{%.3f}\n" % (c_, n_, t_, d[k][f_])
+        # points behind the word TF-IDF probe: format floor to strict floor
+        for f_, t_ in (("f1", "F"), ("roc_auc", "Auc"), ("recall_at_2pct_fpr", "RecTwo")):
+            gap = [100 * (v["tfidf_word"][f_] - v[k][f_]) for k in ("format_floor", "strict_floor")]
+            m += "\\newcommand{\\SmsGap%s}{%.1f\\textup{--}%.1f}\n" % ((t_,) + tuple(gap))
+        lk = u["random_split_leak_pct"]
+        m += ("\\newcommand{\\SmsUciMessages}{%s}\n" % _fmt(u["messages"])
+              + "\\newcommand{\\SmsUciSpam}{%d}\n" % u["spam"]
+              + "\\newcommand{\\SmsUciDup}{%d}\n" % u["duplicate_rows"]
+              + "\\newcommand{\\SmsUciTest}{%s}\n" % _fmt(u["n_test"])
+              + "\\newcommand{\\SmsUciTestSpam}{%d}\n" % u["test_spam"]
+              + "\\newcommand{\\SmsUciDraws}{%d}\n" % lk["draws"]
+              + "\\newcommand{\\SmsUciLeak}{%.1f}\n" % lk["mean"]
+              + "\\newcommand{\\SmsUciLeakSpan}{%.1f\\textup{--}%.1f}\n" % (lk["min"], lk["max"])
+              + "\\newcommand{\\SmsUciNoUrl}{%.1f}\n" % u["spam_without_url_pct"])
     if os.path.exists(FUSION_PSL):
         q = json.load(open(FUSION_PSL, encoding="utf-8"))
         bq = q["cluster_bootstrap"]
@@ -549,6 +578,27 @@ def audit_macros() -> str:
               + "\\newcommand{\\SmsRobTTwoCI}{[%+.3f,%+.3f]}\n" % tuple(rb["T2_text_minus_url"]["ci95"])
               + "\\newcommand{\\SmsRobHoldout}{%d}\n" % round(100 * rb["split"]["holdout"]))
     return m
+
+
+def tab_surface(out):
+    """The surface floors and the lexical probe, threshold-free, on both corpora."""
+    if not os.path.exists(SURF):
+        return None
+    s = json.load(open(SURF, encoding="utf-8"))
+    buf = ("\\begin{table}[htbp]\n\\centering\\small\n\\caption{Surface floors and the word TF--IDF probe on "
+           "two corpora, each on its text-hash split (post-hoc). R@2\\% is positive-class recall at a 2\\% ham "
+           "false-positive rate.}\n\\label{tab:sms_surface}\n\\begin{tabular}{lrrrr}\n\\toprule\n"
+           "Model & F1 & ROC-AUC & PR-AUC & R@2\\% \\\\\n")
+    for key, title in (("vietnamese", "Vietnamese corpus"), ("uci", "UCI SMS Spam Collection (English)")):
+        buf += "\\midrule\n\\multicolumn{5}{l}{\\emph{%s}} \\\\\n" % title
+        for k, n in (("strict_floor", "Strict floor"), ("format_floor", "Format floor"),
+                     ("tfidf_word", "Word TF--IDF")):
+            if k in s[key]:
+                r = s[key][k]
+                buf += "%s & %.3f & %.3f & %.3f & %.3f \\\\\n" % (
+                    n, r["f1"], r["roc_auc"], r["pr_auc"], r["recall_at_2pct_fpr"])
+    write_generated(out, buf + "\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+    return out
 
 
 def tab_batches(out):
@@ -610,7 +660,7 @@ def tab_flow(msgs, out):
          f"{sum(1 for m in msgs if m['split'] == 'test' and m['label'] == '1' and int(m['n_shortened_valid']) > 0)}"
          " under the corrected one", "registered stratum"),
         ("Similarity-grouped split", f"train {_fmt(rb['n_train'])}, test {rb['n_test']} "
-         f"({rb['test_phishing']} pos.)", "Section~\\ref{sec:robust}"),
+         f"({rb['test_phishing']} pos.)", "Appendix~\\ref{sec:robust}"),
         ("August ham, August in training", f"train {_fmt(tp['registered_august']['n_train'])}, test "
          f"{tp['registered_august']['n_test']} ham", "Section~\\ref{sec:sms_batches}"),
         ("Registered split without August", f"train {_fmt(tp['without_august']['n_train'])}, test "

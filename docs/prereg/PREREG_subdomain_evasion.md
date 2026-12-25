@@ -1,4 +1,4 @@
-<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: f6d21e4609cf965db77e85b4a8d3cf9309b661fa82e21093e86bb30632f2ec62 -->
+<!-- Public copy: hostnames are replaced by [HOST] (hosting platforms kept). SHA-256 of the committed original: 372690d76b25ffed9a0d7f4a1581e14b7a8676a18dea950a0d3b016e100759d7 -->
 
 # pre-specification — subdomain proliferation as phishing infrastructure evasion, bound to code
 
@@ -947,6 +947,18 @@ is a known mislabel that the sensitivity analysis does not remove. No outcome wa
 **Eighteenth addendum (2026-12-21).** The brand-registrant check of 2026-12-21 (00:30 UTC)
 matched two more names to the brand's own registrant, and the author confirmed both on 2026-12-21: `[HOST]` (registrant VNPAY, Công ty Cổ phần Giải pháp Thanh toán Việt Nam; registered 2017-05-26) and `[HOST]` (registrant Tổng Công ty Viễn thông Mobifone; registered 2000-08-20), both at P.A Vietnam, where the registrar check reports an NS match (name servers on `[HOST]`); both resolve to 112.213.89.38 (SuperData, AS45544) and serve no page of their own. `[HOST]` reached the confirmatory population from `urlscan_brands` with label `phish`, admitted 2026-12-21 (local), after the registered stopping rule was met (2026-10-19); `[HOST]` has no cohort row. The decision row is dated after that day, so by the brand-owned amendment of 2026-10-02 neither name enters the removed set; wherever `[HOST]` enters an analysed cohort, it is a known mislabel that the sensitivity analysis does not remove. No outcome was read.
 
+**Nineteenth addendum (2026-12-25).** The brand-registrant check of 2026-12-25 (08:30 UTC)
+matched one more name to the brand's own registrant, and the author confirmed it on 2026-12-25:
+`[HOST]` (registrant Ngân hàng Thương mại Cổ phần Phát triển Thành phố Hồ Chí Minh, HDBank;
+registered 2007-01-08 at P.A Vietnam). The registrar check reports an NS mismatch (live NS
+`[HOST]`; `[HOST]` is on `ns1`/`[HOST]`). `[HOST]` sits
+behind an AWS load balancer (ap-southeast-1) and serves an extended-validation certificate issued to
+the bank. The host reached the confirmatory population from `urlscan_brands` with label
+`phish`, admitted 2026-12-25 16:05 (local), after the registered stopping rule was met (2026-10-19).
+The decision row is dated after that day, so by the brand-owned amendment of 2026-10-02 the name does
+not enter the removed set; wherever the host enters an analysed cohort, it is a known mislabel that
+the sensitivity analysis does not remove. No outcome was read.
+
 ## Amendment — 2026-10-06, 19:05 Asia/Ho_Chi_Minh: a fifth feed behind `vn_phishing_live`, admitted on the `.vn` suffix alone, disclosed before its first tick
 
 **What was read before this was written.** Row counts and the `sources` column of
@@ -1479,3 +1491,41 @@ moved to `unknown`; two gambling hosts moved to `no`; five more hosts entered th
 `vn_target` `yes`, 11 `likely`, 38 `unknown`, 465 `no`), `no_content` 177, `name_only` 3,861,
 `unclear` 284, `unknown` 2,853, `unreviewed` 1; `vn_target` is now `yes` 28, `likely` 3,429, `no`
 1,304, `unknown` 2,956. Nothing in this study reads either column; no label, row or cohort changed.
+
+## Amendment — 2026-12-22, 21:56 Asia/Ho_Chi_Minh: one retail and investment query added to `urlscan_brands`, three redundant searches dropped, disclosed before its first tick
+
+**What changed.** `watch_urlscan_brands.py` gains one OR query, first for five retail and loyalty brands:
+`vinfast`, `winmart`, `nguyenkim`, `vinid` and `cellphones`. The last two also need the brand in the
+page title, because 30 days of urlscan showed almost only foreign names for them. Over those 30 days
+the domain volumes were 78, 4, 11, 32 and 53 scans. Three more names joined the query before its
+first tick, after a look-back of up to a year found fake investment pages under them: `vingroup`,
+`vndirect` and `miraeasset`. The names sit in their own list and not in
+the shared one, so `watch_ct_brands.py` does not change. The brands' own sites join the
+official-domain whitelist. Three searches are dropped because an earlier, shorter token already
+returns their hits: `dichvucongquocgia`, `thongbaophatnguoi` and `capnhatsinhtrachoc`.
+
+**What this touches, and what it does not.** `urlscan_brands` is a named admission source here, so
+this widens the admission stream from the deploy onward, after the stopping rule was met (2026-10-19)
+and after the registered analysis was run (2026-11-08). No confirmatory host, observation schedule,
+bound script or result changes. Hosts admitted through the query carry the matching name in their
+`brand` column.
+
+## Amendment — 2026-12-22, 23:43 Asia/Ho_Chi_Minh: `urlscan_brands` searches its tokens in groups and every two hours, disclosed before its first tick
+
+**What changed.** The 194 hostname tokens go to urlscan in eight OR queries of up to 25 tokens, not in
+194 single queries, and each query may return 1,000 hits, not 100. A query that comes back full is
+split and asked again. The collector runs every two hours, not every six. The 56 page-title and URL
+queries and the capture retry queue keep the six-hourly ticks (hours 0, 6, 12 and 18). The token
+lists, the title and URL queries, the filters and the naming rule in the `brand` column are unchanged.
+
+**Why.** Fraud pages can disappear within hours, and one run spent 251 of the 1,000 daily searches.
+On the day of this amendment 109 searches were left for two runs that need 251 each. A trial over the
+last two days asked the eight groups and then nine of the tokens singly. The groups held every hit of
+the nine but one `dichvucong` scan, absent from the group query that ran first. One token had been cut
+by the old limit: `abbank` had 218 hits.
+
+**What this touches, and what it does not.** `urlscan_brands` is a named admission source here. From
+the deploy onward hosts may be admitted up to four hours earlier, and names past a token's first 100
+hits can enter. The stopping rule was met on 2026-10-19 and the registered analysis was run on
+2026-11-08, so no confirmatory host, observation schedule, bound script or result changes. Detection
+delay and daily counts of this feed are not comparable across this date.

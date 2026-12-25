@@ -3,7 +3,7 @@
   "f1": 0.9429,
   "features": 12037,
   "host_note": "batched on the workstation CPU; not the appliance, not the protocol",
-  "host_us_per_message": 41.5,
+  "host_us_per_message": 28.8,
   "model": "models/sms_text_linear.joblib",
   "n_test": 566,
   "n_train": 2425,

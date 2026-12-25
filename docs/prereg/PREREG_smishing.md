@@ -339,3 +339,51 @@ Written after a second audit of the revised manuscript. Registered quantities ar
 - **Line 9 of this file** compares this registration with another registration of the same
   repository. The comparison carries no content for this study; the sentence stands because the
   file is append-only.
+
+### Deviation record, 2026-12-22, ninth entry (appended; nothing above is edited)
+
+- **Threshold-free scores of the surface floors.** The floors were reported at a 0.5 threshold only.
+  ROC-AUC, PR-AUC and recall at 2% ham FPR are added for the format floor, the strict floor and the
+  word TF-IDF probe on the registered split. Post-hoc: the two floors' ROC-AUC values (0.978 and
+  0.966) had been seen before this entry was written.
+- **A second corpus, post-hoc, planned here before any model is fitted on it.** The UCI SMS Spam
+  Collection (English, archive SHA-256
+  `1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3`). It is public and widely
+  studied, and it is known to contain repeated messages, so no prediction is registered.
+  1. Leakage: the corpus ships no split, so the share of test rows whose exact text is also in
+     training is measured over 20 stratified random row-level splits with 20% in test (seeds 0-19).
+  2. Split: the same text-hash rule as the registered split, 20% of distinct texts in test.
+  3. Models: the strict floor (diacritic presence, length and the six format features, boosted
+     trees, seed 0) and the word TF-IDF probe, both with the settings used on the Vietnamese corpus.
+  4. Scores: F1 at 0.5, ROC-AUC, PR-AUC and recall at 2% ham FPR, on the text-hash split.
+  5. Not run: the batch-held-out part of the protocol, because the corpus carries no collection date,
+     and the PhoBERT and URL arms. Every number is reported whatever its direction.
+
+### Deviation record, 2026-12-22, tenth entry (appended; nothing above is edited)
+
+- **`TB` and `QC` in round brackets.** The prefix count and the surface floors read square brackets
+  only. The corpus also writes `(TB)` and `(QC)`. Counted in any form, the two prefixes open 1,046
+  messages (1,042 ham), not only the 618 (616 ham) in square brackets.
+- **A wrong count corrected.** The text said `tb` abbreviates *thuê bao* (subscriber) in 429 ham
+  messages. That count included 245 messages with the notice prefix `(TB)` and others with `TB:`.
+  Without them it is 119.
+- **Sensitivity, post-hoc.** With round brackets counted, the format floor is 0.901 F1 instead of
+  0.885 and the strict floor 0.875 instead of 0.847. The printed floors keep the original features.
+
+### Deviation record, 2026-12-22, eleventh entry (appended; nothing above is edited)
+
+- **The *thuê bao* count in the tenth entry corrected, 119 to 111.** The rule behind 119 still
+  counted eight messages in which `tb` is not a subscriber: the notice prefix written `[VNM-TB]`,
+  `[Viettel TB]` or opening the message, the host `tb.vnptmoney.vn`, and a keyword to text back.
+  No model or score uses this count.
+
+### Deviation record, 2026-12-22, twelfth entry (appended; nothing above is edited)
+
+- **The fine-tuned PhoBERT arm was run again and its numbers replaced.** The run of 2026-09-16 left a
+  result file and no training log. The rerun uses the same script settings, data, device type and
+  seeds 0-4, and keeps its log and per-message predictions. F1 is 0.939 (was 0.940), against the
+  frozen arm +0.007 [-0.011, +0.025] (was +0.008 [-0.009, +0.025]) and against the TF-IDF probe
+  -0.004 [-0.037, +0.028] (was -0.003 [-0.035, +0.029]). The two frozen arms are unchanged. No
+  conclusion moves. The replacement was decided after both results were known, and both are given here.
+- The rerun was started without the five-seed limit and stopped during a sixth seed, whose partial
+  fit was never scored. The summary uses seeds 0-4, as before.
